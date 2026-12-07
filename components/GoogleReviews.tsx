@@ -27,7 +27,7 @@ export default function GoogleReviews() {
         </h2>
 
         {/* CONTENEUR PARENT */}
-        <div className="relative w-full bg-white rounded-2xl p-4 shadow-sm border border-slate-200/60 overflow-hidden pb-6">
+        <div className="relative w-full bg-white rounded-2xl p-4 shadow-sm border border-slate-200/60 overflow-hidden">
           
           {/* CONTENEUR DU WIDGET */}
           <div className="relative z-10">
@@ -37,13 +37,6 @@ export default function GoogleReviews() {
             ></div>
           </div>
 
-          {/* 
-            LE RECTANGLE BLANC BOUCLIER ULTRA-PRIORITAIRE :
-            - z-[9999] : Écrase n'importe quel z-index injecté par Elfsight.
-            - h-12 : On remonte à 48px pour être certain de couvrir tout le bloc du logo.
-            - !bg-white : Le point d'exclamation (!) force la couleur blanche (important).
-          */}
-          <div className="absolute bottom-0 left-0 right-0 h-14 !bg-white rounded-b-2xl z-[9999] pointer-events-auto cursor-default" />
           
         </div>
 

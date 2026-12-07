@@ -25,7 +25,7 @@ export default function PunaisesMenu() {
           <p>Des points noirs, des mues, des insectes visibles et des piqûres peuvent faire suspecter une infestation. Toutefois, les réactions cutanées sont variables et d'autres insectes peuvent être confondus avec les punaises. <strong>La confirmation du nuisible est indispensable avant de traiter.</strong></p>
           <p>Une chambre d'hôtel, une location saisonnière, un appartement et une maison ne présentent pas les mêmes contraintes d'accès, de préparation ou de réoccupation. Le protocole doit tenir compte des surfaces et de l'activité constatée.</p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link href="/contact" className="rounded-xl bg-brand-red px-5 py-3 font-bold text-white hover:bg-red-700">Demander un devis gratuit</Link>
+            <Link href="#devis" className="rounded-xl bg-brand-red px-5 py-3 font-bold text-white hover:bg-red-700">Demander un devis gratuit</Link>
             <a href="tel:+33757516414" className="rounded-xl border border-slate-300 px-5 py-3 font-bold text-brand-blue">07 57 51 64 14</a>
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function PunaisesMenu() {
       <div className="rounded-3xl bg-brand-blue p-8 text-center text-white">
         <h2 className="mb-3 text-2xl font-black">Vous suspectez des punaises de lit à Perpignan ?</h2>
         <p className="mx-auto mb-6 max-w-2xl leading-relaxed">Décrivez les signes, les pièces concernées et l'utilisation du logement. Nous étudierons une intervention adaptée, sans promesse de résultat uniforme pour toutes les situations.</p>
-        <Link href="/contact" className="inline-block rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Obtenir un devis gratuit</Link>
+        <Link href="#devis" className="inline-block rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Obtenir un devis gratuit</Link>
       </div>
     </section>
   )

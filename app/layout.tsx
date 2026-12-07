@@ -10,6 +10,7 @@ import Breadcrumb from '@/components/Breadcrumb'
 import Facebook from '@/components/Facebook'
 import Footer from '@/components/Footer'
 import TrackingRoot from '@/components/tracking/TrackingRoot'
+import MobileCallBar from '@/components/MobileCallBar'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -29,18 +30,20 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <head>
         <link rel="icon" href="/favicon.png" />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} pb-20 md:pb-0`}>
 
         <Header />
         <Breadcrumb />
         {children}
         <Facebook />
         <Footer />
+        <MobileCallBar />
         <Analytics />
         <SpeedInsights />
         <TrackingRoot
           adsId="AW-18366446985"
           phoneConversion="AW-18366446985/yGpHCMjW0docEIn75rVE"
+          leadConversion={process.env.NEXT_PUBLIC_ADS_LEAD_CONVERSION?.trim() || undefined}
           privacyHref="/politique-confidentialite"
         />
       </body>

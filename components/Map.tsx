@@ -13,7 +13,7 @@ export default function Map() {
   const address: AddressProps = {
     name: "Protection Nuisibles",
     phone: "07 57 51 64 14",
-    fullAddress: "Pyrénées-Orientales",
+    fullAddress: "Perpignan (66000) et tout le département des Pyrénées-Orientales",
   };
 
   return (
