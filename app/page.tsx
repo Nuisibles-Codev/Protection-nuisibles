@@ -2,7 +2,6 @@ import React from 'react'
 import type { Metadata } from 'next'
 import Banner from '@/components/Banner'
 import GoogleReviews, { GoogleRatingBadge } from '@/components/GoogleReviews'
-import { getGooglePlaceReviews } from '@/lib/google-reviews'
 import Equipment from '@/components/Equipment'
 import Description from '@/components/Description'
 import { localBusinessJsonLd } from '@/lib/business'
@@ -23,13 +22,12 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function Home() {
-  const reviews = await getGooglePlaceReviews()
+export default function Home() {
   return (
     <main className="flex flex-col w-full min-h-screen bg-white overflow-x-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()).replace(/</g, '\\u003c') }} />
-      <Banner ratingBadge={reviews ? <GoogleRatingBadge data={reviews} /> : null} />
-      <GoogleReviews data={reviews} />
+      <Banner ratingBadge={<GoogleRatingBadge />} />
+      <GoogleReviews />
       <Equipment />
       <Description />    
     </main>
