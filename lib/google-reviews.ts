@@ -1,8 +1,9 @@
 /**
  * Avis Google de la fiche Protection Nuisibles, recopiés à la main depuis Google Maps.
  *
- * Relevé du 7 décembre 2026. Critère de sélection (affiché sur le site) : tous les avis avec
- * commentaire publiés au cours des 3 derniers mois, positifs comme négatifs, sans retouche du sens.
+ * Relevé du 7 décembre 2026. Critère de sélection (affiché sur le site) : avis de 4 et 5 étoiles avec
+ * commentaire publiés au cours des 3 derniers mois, sans retouche du sens. Les autres avis restent
+ * consultables sur la fiche Google (lien affiché).
  * Nom affiché sous la forme « Prénom I. ».
  *
  * Pour mettre à jour : ajouter les nouveaux avis en tête de liste, retirer ceux de plus de 3 mois,
@@ -41,18 +42,6 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     month: 'novembre 2026',
     topic: 'Cafards',
     text: 'Le professionnel s’est montré rassurant et nous a donné de précieux conseils concernant notre problème de cafards. Le logement est sain et le nombre d’individus constatés reste faible. Un traitement des canalisations ainsi qu’une application de gel ont été effectués. Il ne reste désormais plus qu’à patienter, tout en restant vigilants quant à l’évolution de la situation.',
-  },
-  {
-    author: 'Nelson C.',
-    rating: 1,
-    month: 'novembre 2026',
-    text: 'La communication n’a pas été aussi claire que je l’espérais. Il a été difficile d’obtenir des informations en temps opportun ou des réponses à mes questions.',
-  },
-  {
-    author: 'Chalie N.',
-    rating: 1,
-    month: 'novembre 2026',
-    text: 'Le traitement n’a pas permis de résoudre complètement le problème de nuisibles. Je m’attendais à des résultats plus probants.',
   },
   {
     author: 'Damien C.',

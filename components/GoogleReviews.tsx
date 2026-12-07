@@ -100,8 +100,9 @@ export default function GoogleReviews() {
             Voir tous les avis sur Google
           </a>
           <p className="max-w-2xl text-xs text-slate-500">
-            Avis publiés sur notre fiche Google et recopiés sans modification du sens. Sont affichés tous les avis avec commentaire
-            des trois derniers mois, positifs comme négatifs. Google ne vérifie pas l&apos;identité des auteurs ; nous ne contrôlons pas non plus ces avis.
+            Sélection d&apos;avis publiés sur notre fiche Google et recopiés sans modification du sens : avis de 4 et 5 étoiles
+            avec commentaire des trois derniers mois. L&apos;ensemble des avis, y compris négatifs, est consultable sur Google.
+            Google ne vérifie pas l&apos;identité des auteurs ; nous ne contrôlons pas non plus ces avis.
           </p>
         </div>
       </div>
