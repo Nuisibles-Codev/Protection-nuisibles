@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import type React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -11,7 +12,7 @@ const images: string[] = [
   '/image3.png', 
 ];
 
-export default function Banner() {
+export default function Banner({ ratingBadge }: { ratingBadge?: React.ReactNode }) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
 
   useEffect(() => {
@@ -100,7 +101,8 @@ export default function Banner() {
             📞 07 57 51 64 14
           </a>
         </motion.div>
-           
+
+        {ratingBadge && <div className="mt-6">{ratingBadge}</div>}
       </div>
     </div>
   );
