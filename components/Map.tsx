@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { BUSINESS } from '@/lib/business';
 
 // Définition du type pour les coordonnées
 interface AddressProps {
@@ -13,7 +14,7 @@ export default function Map() {
   const address: AddressProps = {
     name: "Protection Nuisibles",
     phone: "07 57 51 64 14",
-    fullAddress: "Perpignan (66000) et tout le département des Pyrénées-Orientales",
+    fullAddress: "Perpignan et tout le département des Pyrénées-Orientales",
   };
 
   return (
@@ -26,6 +27,11 @@ export default function Map() {
         </h3>
         
         <div className="space-y-4 text-slate-700">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Adresse</p>
+            <p className="font-semibold text-slate-900">{BUSINESS.addressDisplay}</p>
+          </div>
+
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Zone d'intervention</p>
             <p className="font-semibold text-slate-900">{address.fullAddress}</p>

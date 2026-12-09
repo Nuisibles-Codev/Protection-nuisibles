@@ -5,8 +5,10 @@ export const BUSINESS = {
   phone: '+33757516414',
   phoneDisplay: '07 57 51 64 14',
   email: 'contact@protection-nuisibles.fr',
-  locality: 'Perpignan',
-  postalCode: '66000',
+  streetAddress: '88 chemin des Charettes',
+  locality: 'Pia',
+  postalCode: '66380',
+  addressDisplay: '88 chemin des Charettes, 66380 Pia',
   region: 'Occitanie',
   siret: '834 799 751 00013',
 } as const
@@ -26,6 +28,7 @@ export function localBusinessJsonLd() {
     priceRange: '€€',
     address: {
       '@type': 'PostalAddress',
+      streetAddress: BUSINESS.streetAddress,
       addressLocality: BUSINESS.locality,
       postalCode: BUSINESS.postalCode,
       addressRegion: BUSINESS.region,

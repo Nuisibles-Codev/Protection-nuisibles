@@ -4,6 +4,7 @@ import Link from 'next/link'
 import CookiePreferencesLink from "@/components/tracking/CookiePreferencesLink";
 import { featuredInterventionZones } from '@/lib/intervention-zones'
 import { Phone, MapPin, ShieldCheck, Mail } from 'lucide-react'
+import { BUSINESS } from '@/lib/business'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -104,9 +105,9 @@ export default function Footer() {
               Contact & Urgences
             </h3>
             <ul className="space-y-3 text-xs sm:text-sm">
-              <li className="flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-amber-500 shrink-0" />
-                <span>Basé à Perpignan (66000), intervention dans tout le 66</span>
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 mt-0.5 text-amber-500 shrink-0" />
+                <span>{BUSINESS.addressDisplay}<br /><span className="text-slate-400">Intervention dans tout le 66</span></span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-amber-500 shrink-0" />
