@@ -91,7 +91,7 @@ export default function PolitiqueConfidentialitePage() {
                 contact@protection-nuisibles.fr
               </a>
             </li>
-            <li><strong>Par courrier :</strong> Protection Nuisibles, 88 chemin des charettes, 66000 Perpignan, France</li>
+            <li><strong>Par courrier :</strong> Protection Nuisibles, 88 chemin des Charettes, 66380 Pia, France</li>
           </ul>
         </section>
 

@@ -32,7 +32,7 @@ export default function MentionsLegalesPage() {
             <span className="block"><strong>Nom :</strong> GREGORY ROBLES</span>
             <span className="block"><strong>Forme juridique :</strong> Auto-entrepreneur</span>
             <span className="block"><strong>Dénomination commerciale :</strong> Protection Nuisibles</span>
-            <span className="block"><strong>Adresse :</strong> 88 chemin des charettes, 66000 Perpignan, France</span>
+            <span className="block"><strong>Adresse :</strong> 88 chemin des Charettes, 66380 Pia, France</span>
             <span className="block">
               <strong>Téléphone :</strong>{' '}
               <a href="tel:+33757516414" className="text-brand-blue hover:underline font-medium">
