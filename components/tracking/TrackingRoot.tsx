@@ -11,6 +11,8 @@ type Props = {
   adsId?: string;
   /** Conversion Google Ads « clic téléphone » (AW-…/libellé). */
   phoneConversion?: string;
+  /** Conversion Google Ads « demande de devis envoyée » (AW-…/libellé). */
+  leadConversion?: string;
   /** Page décrivant les cookies (politique de confidentialité). */
   privacyHref: string;
 };
@@ -21,7 +23,7 @@ const SSR = "ssr" as const;
  * Bandeau de consentement + balise Google. À placer une fois dans app/layout.
  * Refuser est aussi simple qu'accepter ; chaque finalité est indépendante.
  */
-export default function TrackingRoot({ adsId, phoneConversion, privacyHref }: Props) {
+export default function TrackingRoot({ adsId, phoneConversion, leadConversion, privacyHref }: Props) {
   const consent = useSyncExternalStore<ConsentChoice | null | typeof SSR>(subscribeConsent, readConsent, () => SSR);
   const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState(false);
@@ -60,6 +62,7 @@ export default function TrackingRoot({ adsId, phoneConversion, privacyHref }: Pr
         ads={choice.ads}
         adsId={adsId}
         phoneConversion={phoneConversion}
+        leadConversion={leadConversion}
       />
       {showBanner && (
         <div role="dialog" aria-live="polite" aria-label="Préférences de cookies" style={styles.wrap}>

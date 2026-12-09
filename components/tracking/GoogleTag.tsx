@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { GA4_MEASUREMENT_ID, ensureGtag, getGtag, setGA4Active, trackGA4Event } from "@/lib/ga4";
+import { LEAD_EVENT, type LeadEventDetail } from "@/lib/leads";
 
 type Props = {
   /** Le visiteur a accepté la mesure d'audience (GA4). */
@@ -13,6 +14,8 @@ type Props = {
   adsId?: string;
   /** Conversion Google Ads « clic téléphone » (AW-…/libellé), déclenchée sur un vrai clic tel:. */
   phoneConversion?: string;
+  /** Conversion Google Ads « demande de devis envoyée » (AW-…/libellé), déclenchée après un envoi réussi du formulaire. */
+  leadConversion?: string;
 };
 
 const GTAG_SRC = "https://www.googletagmanager.com/gtag/js";
@@ -63,7 +66,7 @@ function cleanLocation(): string {
  *   désactiver la « mesure améliorée › pages vues sur changement d'historique » dans GA4.
  * - Clics tel:/mailto: : événements GA4 phone_click / email_click (sans le numéro ni l'adresse).
  */
-export default function GoogleTag({ analytics, ads = false, adsId, phoneConversion }: Props) {
+export default function GoogleTag({ analytics, ads = false, adsId, phoneConversion, leadConversion }: Props) {
   const pathname = usePathname();
   const allowAnalytics = analytics && GA4_MEASUREMENT_ID !== null;
   const allowAds = ads && !!adsId;
@@ -171,6 +174,26 @@ export default function GoogleTag({ analytics, ads = false, adsId, phoneConversi
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
   }, [phoneConversion]);
+
+  // Demande de devis envoyée (événement émis par le formulaire après une réponse OK du serveur).
+  useEffect(() => {
+    const onLead = (event: Event) => {
+      const detail = (event as CustomEvent<LeadEventDetail>).detail ?? { service: "autre", placement: "content" };
+      trackGA4Event("generate_lead", { service: detail.service, placement: detail.placement });
+
+      const { allowAds: adsOk } = state.current;
+      const gtag = getGtag();
+      if (adsOk && leadConversion && gtag) {
+        try {
+          gtag("event", "conversion", { send_to: leadConversion, transport_type: "beacon" });
+        } catch {
+          // Le suivi ne doit jamais bloquer le formulaire.
+        }
+      }
+    };
+    window.addEventListener(LEAD_EVENT, onLead);
+    return () => window.removeEventListener(LEAD_EVENT, onLead);
+  }, [leadConversion]);
 
   return null;
 }

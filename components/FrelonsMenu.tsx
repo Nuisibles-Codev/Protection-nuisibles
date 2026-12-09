@@ -18,7 +18,7 @@ export default function FrelonsMenu() {
           <p>La méthode dépend de l'espèce, de la taille et de la hauteur du nid, ainsi que de son accessibilité. Il faut aussi sécuriser les zones de passage : portes, fenêtres, jardins, terrasses et lieux fréquentés par les enfants.</p>
           <p><strong>N'approchez pas et ne tentez pas de brûler, noyer ou obstruer un nid actif.</strong> Une intervention improvisée peut provoquer des piqûres. Signalez sa position à distance lors de votre prise de contact.</p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link href="/contact" className="rounded-xl bg-brand-red px-5 py-3 font-bold text-white">Demander un devis</Link>
+            <Link href="#devis" className="rounded-xl bg-brand-red px-5 py-3 font-bold text-white">Demander un devis</Link>
             <a href="tel:+33757516414" className="rounded-xl border border-slate-300 px-5 py-3 font-bold text-brand-blue">07 57 51 64 14</a>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function FrelonsMenu() {
       <div className="rounded-3xl bg-brand-blue p-8 text-center text-white">
         <h2 className="mb-3 text-2xl font-black">Un nid de guêpes ou de frelons dans le 66 ?</h2>
         <p className="mx-auto mb-6 max-w-2xl leading-relaxed">Décrivez la position du nid et les accès, sans vous approcher. Nous vérifierons les conditions de l'intervention et la méthode adaptée.</p>
-        <Link href="/contact" className="inline-block rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Demander une intervention</Link>
+        <Link href="#devis" className="inline-block rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Demander une intervention</Link>
       </div>
     </section>
   )

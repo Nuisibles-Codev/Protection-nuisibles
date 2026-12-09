@@ -82,7 +82,7 @@ export default async function InterventionVillePage({ params }: Props) {
           {zone.intro || `À ${zone.name}, dans le secteur ${region.label}, une demande de lutte contre les nuisibles peut concerner les rats, souris, insectes rampants, punaises de lit ou nids de guêpes et frelons. L'identification de l'espèce et l'examen du bâtiment orientent le traitement ; chaque situation demande un diagnostic adapté.`}
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/contact" className="rounded-xl bg-brand-red px-6 py-3 text-center font-bold text-white transition-colors hover:bg-red-700">Demander un devis gratuit</Link>
+          <Link href="/contact#devis" className="rounded-xl bg-brand-red px-6 py-3 text-center font-bold text-white transition-colors hover:bg-red-700">Demander un devis gratuit</Link>
           <a href="tel:+33757516414" className="rounded-xl border border-slate-500 px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-slate-800">Appeler le {phone}</a>
         </div>
         {isAude && (

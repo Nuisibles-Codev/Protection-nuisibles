@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import ServiceLocalLinks from '@/components/ServiceLocalLinks'
+import Form from '@/components/Form'
 
 const canonical = 'https://www.protection-nuisibles.fr/depigeonnage'
 
@@ -151,7 +152,7 @@ export default function DepigeonnagePage() {
             <p>La bonne question n'est pas seulement « comment éloigner les pigeons ? », mais <strong>où se posent-ils, par où accèdent-ils aux volumes et quels supports doivent réellement être protégés ?</strong> Une intervention ciblée évite des installations inutiles ou mal adaptées.</p>
             <p>Les protections envisagées peuvent comprendre des <strong>pics anti-pigeons</strong>, des <strong>filets anti-pigeons</strong> ou des aménagements limitant l'accès aux zones concernées. La solution est déterminée au cas par cas, en respectant les espèces et la réglementation applicables.</p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link href="/contact" className="rounded-xl bg-brand-red px-6 py-3 font-bold text-white transition-colors hover:bg-red-700">Demander un devis gratuit</Link>
+              <Link href="#devis" className="rounded-xl bg-brand-red px-6 py-3 font-bold text-white transition-colors hover:bg-red-700">Demander un devis gratuit</Link>
               <a href="tel:+33757516414" className="rounded-xl border border-slate-300 px-6 py-3 font-bold text-brand-blue transition-colors hover:bg-slate-50">Appeler le 07 57 51 64 14</a>
             </div>
           </div>
@@ -241,12 +242,16 @@ export default function DepigeonnagePage() {
           <h2 id="devis-depigeonnage" className="mb-4 text-2xl font-black">Des pigeons sur votre balcon, votre façade ou votre toiture ?</h2>
           <p className="mx-auto mb-6 max-w-2xl leading-relaxed">Décrivez les points de perchage et les surfaces à protéger. Nous étudierons une solution de dépigeonnage adaptée à votre bâtiment à Perpignan ou dans le 66.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Demander un devis gratuit</Link>
+            <Link href="#devis" className="rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Demander un devis gratuit</Link>
             <a href="tel:+33757516414" className="rounded-xl border border-white/70 px-7 py-3 font-bold text-white">07 57 51 64 14</a>
           </div>
         </section>
       </div>
 
+      <section aria-label="Demande de devis" className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6">
+        <h2 className="mb-2 text-center text-2xl font-black text-slate-900 sm:text-3xl">Des pigeons à éloigner ? Devis gratuit</h2>
+        <Form service="depigeonnage" placement="service_depigeonnage" />
+      </section>
       <ServiceLocalLinks service="depigeonnage" />
     </main>
   )

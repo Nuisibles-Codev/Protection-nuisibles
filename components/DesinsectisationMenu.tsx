@@ -17,7 +17,7 @@ export default function DesinsectisationMenu() {
           <p>Le mot « désinsectisation » recouvre des problèmes très différents. Une blatte cachée derrière un appareil électroménager, une colonie de fourmis près d'un accès et des puces installées dans des textiles ne se traitent pas avec le même protocole.</p>
           <p>Notre démarche consiste à identifier l'insecte, comprendre où il se réfugie, examiner les surfaces concernées et choisir une solution compatible avec le lieu. La protection des aliments, des animaux et des personnes doit être prise en compte.</p>
           <p>Nous intervenons dans les maisons, appartements, commerces, restaurants, bureaux et locaux professionnels. Les contraintes sanitaires ou les horaires d'exploitation doivent être précisés avant toute application.</p>
-          <Link href="/contact" className="inline-block rounded-xl bg-brand-red px-6 py-3 font-bold text-white">Demander un devis gratuit</Link>
+          <Link href="#devis" className="inline-block rounded-xl bg-brand-red px-6 py-3 font-bold text-white">Demander un devis gratuit</Link>
         </div>
       </section>
 
@@ -66,7 +66,7 @@ export default function DesinsectisationMenu() {
       <div className="rounded-3xl bg-brand-blue p-8 text-center text-white">
         <h2 className="mb-3 text-2xl font-black">Une infestation d'insectes dans votre logement ou commerce ?</h2>
         <p className="mx-auto mb-6 max-w-2xl leading-relaxed">Décrivez les insectes observés et les pièces concernées. Nous vous orienterons vers un traitement adapté à votre situation dans les Pyrénées-Orientales.</p>
-        <Link href="/contact" className="inline-block rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Obtenir un devis gratuit</Link>
+        <Link href="#devis" className="inline-block rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Obtenir un devis gratuit</Link>
       </div>
     </section>
   )

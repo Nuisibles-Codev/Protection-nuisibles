@@ -22,14 +22,19 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="pt-10 pb-16 px-4 sm:px-6 max-w-6xl mx-auto w-full"> 
-      <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight text-center mb-10">
-        Nous contacter
-      </h1>         
-      <Map />
-      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight text-center my-10">
-        Demandez votre devis gratuit à domicile
+      <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight text-center mb-4">
+        Demandez votre devis gratuit
+      </h1>
+      <p className="text-center text-slate-600 mb-2">
+        Le plus rapide : appelez-nous au{' '}
+        <a href="tel:+33757516414" className="font-black text-brand-red whitespace-nowrap">07 57 51 64 14</a>
+      </p>
+      <p className="text-center text-slate-600">Ou laissez vos coordonnées, nous vous rappelons.</p>
+      <Form placement="contact" />
+      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight text-center mt-16 mb-10">
+        Notre zone d&apos;intervention
       </h2>
-      <Form />  
+      <Map />
     </main>
   )
 }

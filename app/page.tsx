@@ -1,9 +1,10 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import Banner from '@/components/Banner'
-import GoogleReviews from '@/components/GoogleReviews'
+import GoogleReviews, { GoogleRatingBadge } from '@/components/GoogleReviews'
 import Equipment from '@/components/Equipment'
 import Description from '@/components/Description'
+import { localBusinessJsonLd } from '@/lib/business'
 
 export const metadata: Metadata = {
   title: 'Dératisation et désinsectisation à Perpignan (66) | Protection Nuisibles',
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="flex flex-col w-full min-h-screen bg-white overflow-x-hidden">
-      <Banner />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()).replace(/</g, '\\u003c') }} />
+      <Banner ratingBadge={<GoogleRatingBadge />} />
       <GoogleReviews />
       <Equipment />
       <Description />    

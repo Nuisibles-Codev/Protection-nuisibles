@@ -4,6 +4,7 @@ import Link from 'next/link'
 import CookiePreferencesLink from "@/components/tracking/CookiePreferencesLink";
 import { featuredInterventionZones } from '@/lib/intervention-zones'
 import { Phone, MapPin, ShieldCheck, Mail } from 'lucide-react'
+import { BUSINESS } from '@/lib/business'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -104,19 +105,19 @@ export default function Footer() {
               Contact & Urgences
             </h3>
             <ul className="space-y-3 text-xs sm:text-sm">
-              <li className="flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-amber-500 shrink-0" />
-                <span>Perpignan & Pyrénées-Orientales (66)</span>
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 mt-0.5 text-amber-500 shrink-0" />
+                <span>{BUSINESS.addressDisplay}<br /><span className="text-slate-400">Intervention dans tout le 66</span></span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-amber-500 shrink-0" />
-                <a href="tel:0757516414" className="hover:text-amber-500 font-semibold transition-colors duration-150">
+                <a href="tel:+33757516414" className="hover:text-amber-500 font-semibold transition-colors duration-150">
                   07 57 51 64 14
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-amber-500 shrink-0" />
-                <Link href="/contact" className="hover:text-amber-500 transition-colors duration-150">
+                <Link href="/contact#devis" className="hover:text-amber-500 transition-colors duration-150">
                   Formulaire en ligne
                 </Link>
               </li>
@@ -158,7 +159,7 @@ export default function Footer() {
 
           {/* COPYRIGHT & CRÉATEUR */}
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center">
-            <p>© {currentYear} Protection Nuisibles. Tous droits réservés.</p>
+            <p>© {currentYear} Protection Nuisibles · SIRET 834 799 751 00013. Tous droits réservés.</p>
             <a 
               className="text-slate-500 hover:text-slate-300 transition-colors duration-150" 
               href="https://code-v.fr" 

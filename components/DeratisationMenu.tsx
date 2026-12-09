@@ -18,7 +18,7 @@ export default function DeratisationMenu() {
           <p>Une dératisation efficace nécessite d'identifier l'espèce, les déplacements et les ressources disponibles. Le nombre de dispositifs et leur emplacement dépendent du niveau d'activité observé et de l'accessibilité des espaces.</p>
           <p>Pour un appartement, une maison, un restaurant, une boulangerie, un entrepôt ou une cave, les précautions de sécurité ne seront pas les mêmes. Nous vous orientons vers un protocole adapté à l'usage de votre bâtiment.</p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link href="/contact" className="rounded-xl bg-brand-red px-6 py-3 font-bold text-white">Demander un devis gratuit</Link>
+            <Link href="#devis" className="rounded-xl bg-brand-red px-6 py-3 font-bold text-white">Demander un devis gratuit</Link>
             <a href="tel:+33757516414" className="rounded-xl border border-slate-300 px-6 py-3 font-bold text-brand-blue">07 57 51 64 14</a>
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function DeratisationMenu() {
       <div className="rounded-3xl bg-brand-blue p-8 text-center text-white">
         <h2 className="mb-3 text-2xl font-black">Vous suspectez la présence de rongeurs dans vos locaux ?</h2>
         <p className="mx-auto mb-6 max-w-2xl leading-relaxed">Décrivez les indices observés et les espaces concernés. Nous vous aiderons à préparer une dératisation adaptée à votre situation dans le 66.</p>
-        <Link href="/contact" className="inline-block rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Faire une demande de devis</Link>
+        <Link href="#devis" className="inline-block rounded-xl bg-white px-7 py-3 font-bold text-brand-blue">Faire une demande de devis</Link>
       </div>
     </section>
   )
