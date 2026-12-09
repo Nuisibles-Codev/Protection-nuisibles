@@ -5,10 +5,21 @@ import { geoZones, regions } from '@/lib/zones-geo'
 import { getInterventionZone, interventionZones } from '@/lib/intervention-zones'
 import { getLocalEditorial } from '@/lib/local-seo-editorial'
 import { serviceGuides } from '@/lib/local-service-guides'
+import { getLocalProof } from '@/lib/local-proof'
 
 type Props = { params: Promise<{ ville: string }> }
 const baseUrl = 'https://www.protection-nuisibles.fr'
 const phone = '07 57 51 64 14'
+// Siège : 88 chemin des Charettes, 66380 Pia (centre de la commune utilisé pour les distances).
+const headquarters = { lat: 42.74902, lon: 2.91492 }
+
+function kmFromHeadquarters(lat: number, lon: number) {
+  const rad = (deg: number) => (deg * Math.PI) / 180
+  const dLat = rad(lat - headquarters.lat)
+  const dLon = rad(lon - headquarters.lon)
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(headquarters.lat)) * Math.cos(rad(lat)) * Math.sin(dLon / 2) ** 2
+  return Math.round(6371 * 2 * Math.asin(Math.sqrt(a)))
+}
 
 export const dynamicParams = false
 
@@ -38,6 +49,8 @@ export default async function InterventionVillePage({ params }: Props) {
   if (!zone) notFound()
   const local = getLocalEditorial(zone)
   const practical = serviceGuides(zone)
+  const proof = getLocalProof(zone.slug)
+  const kmFromPia = kmFromHeadquarters(zone.lat, zone.lon)
   const area = local.sector
   const isAude = zone.department === '11'
   const region = regions[zone.region]
@@ -95,7 +108,10 @@ export default async function InterventionVillePage({ params }: Props) {
           <p className="mb-4 leading-relaxed">{area.habitat}</p>
           {local.city && <p className="mb-4 leading-relaxed">{local.city}</p>}
           <p className="leading-relaxed">
-            Depuis Perpignan, le centre de {zone.name} se situe à environ {zone.km} km à vol d'oiseau. Il s'agit d'une indication géographique, pas d'un délai d'arrivée ni d'un tarif de déplacement.
+            {zone.slug === 'pia'
+              ? "Notre siège est installé à Pia, au 88 chemin des Charettes."
+              : `Notre siège se trouve à Pia (88 chemin des Charettes), à environ ${kmFromPia} km du centre de ${zone.name} à vol d'oiseau${zone.slug === 'perpignan' ? '' : ` ; Perpignan est à ${String(zone.km).replace(".", ",")} km`}.`}{' '}
+            Il s'agit d'une indication géographique, pas d'un délai d'arrivée ni d'un tarif de déplacement.
           </p>
         </div>
         <div className="rounded-2xl border border-slate-100 bg-slate-50 p-7">
@@ -109,6 +125,42 @@ export default async function InterventionVillePage({ params }: Props) {
           <p className="mt-5 text-sm text-slate-600">Une photo prise en sécurité et une description des lieux peuvent faciliter le premier échange.</p>
         </div>
       </section>
+
+      {proof && (
+        <section aria-labelledby="interventions-locales" className="mb-14 rounded-3xl border border-slate-100 bg-slate-50 p-7 sm:p-9">
+          <h2 id="interventions-locales" className="mb-6 text-2xl font-black text-slate-900 sm:text-3xl">Nos interventions à {zone.name}</h2>
+          {proof.interventions.length > 0 && (
+            <ul className="grid gap-6 md:grid-cols-2">
+              {proof.interventions.map((item, index) => (
+                <li key={index} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                  {item.photo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.photo} alt={item.photoAlt || `${item.pest} à ${zone.name}`} loading="lazy" className="h-56 w-full object-cover" />
+                  )}
+                  <div className="p-5">
+                    <p className="mb-1 text-sm font-bold uppercase tracking-wider text-brand-blue">{item.pest} · {item.month}</p>
+                    <p className="mb-3 font-semibold text-slate-900">{item.place}{item.area ? `, ${item.area}` : ''}</p>
+                    <p className="leading-relaxed">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          {proof.reviews.length > 0 && (
+            <div className={proof.interventions.length > 0 ? 'mt-8' : ''}>
+              <h3 className="mb-4 text-xl font-black text-slate-900">Ce qu'en disent nos clients à {zone.name}</h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                {proof.reviews.map((review, index) => (
+                  <figure key={index} className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <blockquote className="leading-relaxed">« {review.text} »</blockquote>
+                    <figcaption className="mt-3 text-sm font-semibold text-slate-600">{review.author} · avis Google, {review.month}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       <section id="deratisation" aria-labelledby="title-deratisation" className="scroll-mt-28 border-t border-slate-200 py-12">
         <p className="mb-2 text-sm font-bold uppercase tracking-wider text-brand-blue">Rats · Souris · Prévention</p>

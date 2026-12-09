@@ -73,6 +73,46 @@ export const featuredInterventionZones: FeaturedInterventionZone[] = [
     prevention: "La protection des denrées et des stocks ainsi que les bonnes pratiques d’entretien sont intégrées aux recommandations après intervention."
   },
   {
+    slug: 'pia',
+    name: 'Pia',
+    setting: 'commune du siège de Protection Nuisibles',
+    intro: "Pia est la commune du siège de Protection Nuisibles, au 88 chemin des Charettes. Pour les habitants et les entreprises de Pia, le diagnostic peut être organisé au plus près, que la demande concerne une maison, un local d’activité ou un bâtiment agricole.",
+    rodents: "Garages, celliers, hangars et abords de jardins sont examinés pour repérer les passages de rats et de souris et les sources de nourriture accessibles.",
+    insects: "Pour les blattes, fourmis ou puces, l’identification de l’espèce et la localisation des foyers précèdent toujours le choix du traitement.",
+    nests: "Un nid de guêpes ou de frelons dans une haie, un arbre ou sous une toiture se localise d’abord à distance, en observant les allées et venues.",
+    prevention: "Le rangement des réserves, la fermeture des ouvertures basses et l’entretien des abords limitent le retour des nuisibles après traitement."
+  },
+  {
+    slug: 'bompas',
+    name: 'Bompas',
+    setting: 'maisons individuelles, lotissements et petits commerces',
+    intro: "À Bompas, entre Perpignan et Pia, les demandes concernent surtout des maisons avec jardin et garage, mais aussi des commerces de proximité. Protection Nuisibles commence par identifier le nuisible et les lieux réellement touchés avant de proposer un protocole.",
+    rodents: "Dans une maison, les bruits dans les combles ou un garage avec des emballages rongés orientent la recherche des passages de rongeurs.",
+    insects: "Une invasion de fourmis ou la présence de blattes dans une cuisine se traite après repérage des trajets et des abris.",
+    nests: "Les nids installés sous les débords de toit ou dans les haies demandent une approche prudente, sans tentative de destruction par soi-même.",
+    prevention: "Après l’intervention, le colmatage des accès et la protection des denrées sont expliqués pour éviter une réinstallation."
+  },
+  {
+    slug: 'toulouges',
+    name: 'Toulouges',
+    setting: 'quartiers pavillonnaires, résidences et zones d’activité',
+    intro: "À Toulouges, à l’ouest de Perpignan, pavillons, résidences et locaux d’activité n’appellent pas la même méthode. Le diagnostic distingue les rongeurs, les insectes et les nids d’hyménoptères avant toute décision de traitement.",
+    rodents: "Les bruits nocturnes dans une cloison ou un faux plafond conduisent à vérifier les gaines, les combles et les ouvertures en pied de façade.",
+    insects: "En résidence, la présence de blattes peut concerner plusieurs logements : l’examen des pièces humides et des passages techniques précise l’étendue du foyer.",
+    nests: "Des guêpes qui entrent sous une tuile ou dans un coffre de volet signalent souvent un nid caché, à faire localiser par un professionnel.",
+    prevention: "La surveillance des zones de stockage et la fermeture des points d’entrée identifiés complètent le traitement curatif."
+  },
+  {
+    slug: 'le-soler',
+    name: 'Le Soler',
+    setting: 'maisons avec jardin, résidences et locaux professionnels',
+    intro: "Au Soler, dans la plaine de la Têt à l’ouest de Perpignan, les demandes de lutte contre les nuisibles portent aussi bien sur des maisons avec jardin que sur des locaux professionnels. Chaque intervention part d’un constat sur place.",
+    rodents: "Abris de jardin, garages et réserves sont inspectés pour repérer les traces récentes de rats ou de souris et leurs points d’accès.",
+    insects: "Pour les insectes rampants, le repérage des foyers dans la cuisine, les salles d’eau ou les locaux techniques guide un traitement localisé.",
+    nests: "Arbres, haies et avancées de toiture peuvent abriter un nid de frelons : l’espèce et la hauteur déterminent les précautions d’intervention.",
+    prevention: "Le suivi après traitement et les conseils sur les accès et les denrées réduisent le risque de récidive."
+  },
+  {
     slug: 'rivesaltes',
     name: 'Rivesaltes',
     setting: 'habitations, entrepôts et commerces',
