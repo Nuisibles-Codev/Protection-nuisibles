@@ -16,6 +16,7 @@ const routeLabels: Record<string, string> = {
   pictures: 'Galerie Photos',
   'savoir-faire': 'Qui sommes-nous ?',
   contact: 'Contact',
+  blog: 'Conseils',
   cgv: 'CGV',
   'mentions-legales': 'Mentions légales',
   'politique-confidentialite': 'Politique de confidentialité',
