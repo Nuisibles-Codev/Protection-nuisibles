@@ -1,7 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { interventionZones } from '@/lib/intervention-zones'
+import { remoteArticles } from '@/lib/codev-os'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 900
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.protection-nuisibles.fr'
   // Éviter d'annoncer artificiellement une mise à jour de toutes les pages à chaque build.
   const actualLocalPublicationDate = new Date('2026-11-04T00:00:00+01:00')
@@ -12,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/savoir-faire',
     '/pictures',
     '/contact',
+    '/blog',
     '/deratisation',
     '/desinsectisation',
     '/punaises',
@@ -24,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/mentions-legales',
   ]
 
-  return routes.map((route) => {
+  const pages: MetadataRoute.Sitemap = routes.map((route) => {
     // Fréquence de mise à jour et priorité selon le type de page
     let priority = 0.8
     let changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never' = 'weekly'
@@ -50,4 +54,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority,
     }
   })
+
+  // Articles de l'Agent Blog (CODE-V OS)
+  const articles = await remoteArticles()
+  return [
+    ...pages,
+    ...articles.map((article) => ({
+      url: `${baseUrl}/blog/${article.slug}`,
+      ...(article.updatedAt ? { lastModified: new Date(article.updatedAt) } : {}),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ]
 }

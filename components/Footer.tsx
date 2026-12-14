@@ -96,6 +96,11 @@ export default function Footer() {
                   Demande de Devis
                 </Link>
               </li>
+              <li>
+                <Link href="/blog" className="hover:text-amber-500 transition-colors duration-150">
+                  Conseils & Blog
+                </Link>
+              </li>
             </ul>
           </div>
 
